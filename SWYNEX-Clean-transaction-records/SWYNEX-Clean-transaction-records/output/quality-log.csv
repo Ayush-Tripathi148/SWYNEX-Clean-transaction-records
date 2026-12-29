@@ -1,0 +1,7 @@
+step_order,stage,rows_before,rows_affected,rows_after,action,notes
+1,Load raw input,525,0,525,Loaded retail-sales-raw.csv as text; kept raw file unchanged,"Columns: order_id, date, region, category, quantity, unit_price, unit_cost, returned"
+2,Remove exact duplicates,525,25,500,Removed exact duplicate rows across all 8 fields (keep='first'),No distinct transactions removed solely because amounts matched
+3,Standardize category labels,500,8,500,Trimmed trailing whitespace and applied Title Case to category/region,Standardized 8 inconsistent category label(s)
+4,Quarantine invalid records,500,17,483,Quarantined rows with invalid ISO dates or missing/invalid unit_price,invalid_date only: 9; missing_unit_price only: 7; both: 1
+5,Calculate revenue,483,444,483,Calculated revenue = quantity * unit_price for valid non-returned rows (0.0 for returned),"Non-returned: 444; returned: 39; total valid revenue: 699,180.00"
+6,Reconcile row counts,525,0,525,Verified accepted + duplicate + quarantined == raw row count,483 + 25 + 17 = 525 (MATCH)
